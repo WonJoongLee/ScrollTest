@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Scroll test</string>
+    <string name="title_xml_list">XML Activity</string>
+    <string name="title_compose_list">Compose Activity</string>
+    <string name="title_compose_tuned_list">Compose Activity (Tuned)</string>
+    <string name="title_compose_overscroller_list">Compose Activity (OverScroller)</string>
+</resources>
