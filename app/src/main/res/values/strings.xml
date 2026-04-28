@@ -4,4 +4,6 @@
     <string name="title_compose_list">Compose Activity</string>
     <string name="title_compose_tuned_list">Compose Activity (Tuned)</string>
     <string name="title_compose_overscroller_list">Compose Activity (OverScroller)</string>
+    <string name="title_compose_samsung_like_list">Compose Activity (SamsungLike)</string>
+    <string name="title_compose_exponential_list">Compose Activity (Exponential)</string>
 </resources>

@@ -24,6 +24,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        logFlingDiagnostics(this)
         setContent {
             ScrollTestTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -75,6 +76,22 @@ private fun MainScreen(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(text = "Compose Activity (OverScroller)")
+        }
+        Button(
+            onClick = {
+                context.startActivity(Intent(context, ComposeListSamsungLikeActivity::class.java))
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = "Compose Activity (SamsungLike)")
+        }
+        Button(
+            onClick = {
+                context.startActivity(Intent(context, ComposeListExponentialActivity::class.java))
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = "Compose Activity (Exponential)")
         }
     }
 }

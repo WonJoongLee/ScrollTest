@@ -33,7 +33,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -81,23 +83,14 @@ private fun TunedScreen() {
             }
     }
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.systemBars),
     ) {
-        MultiplierBar(
-            current = velocityScale,
-            onSelect = { velocityScale = it },
-        )
-        ScrollOverlay(
-            state = state,
-            prefix = "Tuned(${velocityScale}x)",
-            onClick = { scope.launch { state.scrollToItem(0) } },
-        )
         LazyColumn(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxSize()
                 .background(Color.White),
             state = state,
             flingBehavior = flingBehavior,
@@ -105,6 +98,22 @@ private fun TunedScreen() {
             items(ScrollItems.items) { item ->
                 ScrollItemRow(item)
             }
+        }
+        Column(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .zIndex(1f)
+                .alpha(0.7f),
+        ) {
+            MultiplierBar(
+                current = velocityScale,
+                onSelect = { velocityScale = it },
+            )
+            ScrollOverlay(
+                state = state,
+                prefix = "Tuned(${velocityScale}x)",
+                onClick = { scope.launch { state.scrollToItem(0) } },
+            )
         }
     }
 }

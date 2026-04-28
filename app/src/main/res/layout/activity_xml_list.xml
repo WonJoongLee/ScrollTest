@@ -1,26 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:layout_height="match_parent">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FFFFFFFF" />
 
     <TextView
         android:id="@+id/scrollInfo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:alpha="0.7"
         android:background="#FFEEEEEE"
+        android:elevation="4dp"
         android:fontFamily="monospace"
         android:includeFontPadding="false"
         android:padding="12dp"
         android:textColor="#FF000000"
         android:textSize="13sp"
-        tools:ignore="HardcodedText"
-        xmlns:tools="http://schemas.android.com/tools" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:background="#FFFFFFFF" />
-</LinearLayout>
+        tools:ignore="HardcodedText" />
+</FrameLayout>

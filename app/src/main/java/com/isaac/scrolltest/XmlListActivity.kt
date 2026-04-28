@@ -70,6 +70,6 @@ class XmlListActivity : ComponentActivity() {
     }
 
     companion object {
-        private const val SCROLL_TAG = "ScrollTest"
+        private const val SCROLL_TAG = "@@@ScrollTest"
     }
 }

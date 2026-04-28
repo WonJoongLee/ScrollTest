@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,6 +23,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.remember
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,8 +31,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -42,7 +46,7 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 
-internal const val SCROLL_TAG = "ScrollTest"
+internal const val SCROLL_TAG = "@@@ScrollTest"
 
 class ComposeListActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,6 +55,10 @@ class ComposeListActivity : ComponentActivity() {
         setContent {
             val state = rememberLazyListState()
             val scope = rememberCoroutineScope()
+            val baseFling = ScrollableDefaults.flingBehavior()
+            val flingBehavior = remember(baseFling) {
+                LoggingFlingBehavior("ComposeDefault", baseFling)
+            }
 
             LaunchedEffect(state) {
                 snapshotFlow { state.isScrollInProgress }
@@ -67,26 +75,31 @@ class ComposeListActivity : ComponentActivity() {
                     }
             }
 
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .windowInsetsPadding(WindowInsets.systemBars),
             ) {
-                ScrollOverlay(
-                    state = state,
-                    prefix = "Compose",
-                    onClick = { scope.launch { state.scrollToItem(0) } },
-                )
                 LazyColumn(
                     modifier = Modifier
-                        .fillMaxWidth()
+                        .fillMaxSize()
                         .background(Color.White),
                     state = state,
+                    flingBehavior = flingBehavior,
                 ) {
                     items(ScrollItems.items) { item ->
                         ScrollItemRow(item)
                     }
                 }
+                ScrollOverlay(
+                    state = state,
+                    prefix = "Compose",
+                    onClick = { scope.launch { state.scrollToItem(0) } },
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .zIndex(1f)
+                        .alpha(0.7f),
+                )
             }
         }
     }

@@ -23,6 +23,7 @@ fun ScrollOverlay(
     state: LazyListState,
     prefix: String,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val text by remember(state, prefix) {
         derivedStateOf {
@@ -34,7 +35,7 @@ fun ScrollOverlay(
     }
     Text(
         text = text,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .background(Color(0xFFEEEEEE))
             .clickable { onClick() }

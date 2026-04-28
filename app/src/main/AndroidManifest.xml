@@ -42,6 +42,16 @@
             android:exported="false"
             android:label="@string/title_compose_overscroller_list"
             android:theme="@style/Theme.ScrollTest" />
+        <activity
+            android:name=".ComposeListSamsungLikeActivity"
+            android:exported="false"
+            android:label="@string/title_compose_samsung_like_list"
+            android:theme="@style/Theme.ScrollTest" />
+        <activity
+            android:name=".ComposeListExponentialActivity"
+            android:exported="false"
+            android:label="@string/title_compose_exponential_list"
+            android:theme="@style/Theme.ScrollTest" />
     </application>
 
 </manifest>
