@@ -15,3 +15,11 @@ adb devices
 adb shell wm size
 adb shell wm density
 ```
+
+## 스와이프 테스트 명령어
+
+화면 중앙에서 위로 스와이프 (스크롤 시뮬레이션):
+
+```bash
+adb shell input swipe 540 1500 540 900 150
+```
